@@ -1,0 +1,58 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/yuhangzang/tool-image-order/schemas/result.schema.json",
+  "title": "ToolImageOrderResult",
+  "type": "object",
+  "additionalProperties": true,
+  "required": [
+    "run_id",
+    "case_id",
+    "track",
+    "mode",
+    "k",
+    "status",
+    "prediction",
+    "expected",
+    "target_moved",
+    "position_prediction",
+    "matched_position_error",
+    "finish_reason",
+    "attempt",
+    "evidence_ref"
+  ],
+  "properties": {
+    "run_id": { "type": "string", "minLength": 1 },
+    "case_id": { "type": "string", "minLength": 1 },
+    "track": { "enum": ["structural", "behavior"] },
+    "mode": { "enum": ["pure", "named"] },
+    "k": { "type": "integer", "enum": [2, 3, 4] },
+    "stratum": { "enum": ["ordered", "moved", "unordered_fixed", null] },
+    "pair_key": { "type": ["string", "null"] },
+    "status": {
+      "enum": [
+        "correct",
+        "wrong",
+        "invalid_format",
+        "empty",
+        "truncated",
+        "unsupported",
+        "order_restricted",
+        "request_error",
+        "not_run"
+      ]
+    },
+    "prediction": {
+      "type": ["string", "array", "null"]
+    },
+    "expected": {
+      "type": ["string", "array", "null"]
+    },
+    "target_moved": { "type": ["boolean", "null"] },
+    "position_prediction": { "enum": ["red", "blue", "green", "yellow", null] },
+    "matched_position_error": { "type": ["boolean", "null"] },
+    "finish_reason": { "type": ["string", "null"] },
+    "attempt": { "type": "integer", "minimum": 0 },
+    "failure_reason": { "type": ["string", "null"] },
+    "evidence_ref": { "type": ["string", "null"] }
+  }
+}

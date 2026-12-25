@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 112 96" fill="none" role="img" aria-label="Two images returning in reverse order">
+  <rect x="2" y="2" width="108" height="92" rx="25" fill="#182c42"/>
+  <path d="M25 24H37C60 24 49 72 75 72H84" stroke="#fbbf24" stroke-width="8" stroke-linecap="round"/>
+  <path d="M25 72H37C60 72 49 24 75 24H84" stroke="#182c42" stroke-width="16"/>
+  <path d="M25 72H37C60 72 49 24 75 24H84" stroke="#63dbc3" stroke-width="8" stroke-linecap="round"/>
+  <rect x="15" y="14" width="20" height="20" rx="5" fill="#fbbf24"/>
+  <rect x="15" y="62" width="20" height="20" rx="5" fill="#63dbc3"/>
+  <path d="M78 13L90 24L78 35M78 61L90 72L78 83" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" stroke="#63dbc3"/>
+  <path d="M78 61L90 72L78 83" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" stroke="#fbbf24"/>
+</svg>

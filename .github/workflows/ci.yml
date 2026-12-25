@@ -1,0 +1,72 @@
+name: Offline CPU Regression Tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.11", "3.12"]
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python ${{ matrix.python-version }}
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+
+      - name: Install package with test, template, and HF extras
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -e '.[all]'
+
+      - name: Run pytest regression suite (offline)
+        env:
+          HF_HUB_OFFLINE: "1"
+          HF_DATASETS_OFFLINE: "1"
+        run: |
+          python -m pytest -q
+          python -m pytest -q examples/pytest_downstream_example.py
+
+      - name: Verify CLI positive and negative synthetic exit codes
+        run: |
+          tool-image-order check --adapter reference --suite structural --out build/reference
+          tool-image-order check --adapter keep-id --suite structural --out build/keep_id
+
+          set +e
+          tool-image-order check --adapter split-order --suite structural --out build/split
+          rc_split=$?
+          tool-image-order check --adapter drop-id --suite structural --out build/drop
+          rc_drop=$?
+          tool-image-order check --adapter wrong-map --suite structural --out build/wrong
+          rc_wrong=$?
+          tool-image-order check --adapter template-only --suite structural --out build/tpl_only
+          rc_tpl=$?
+          set -e
+
+          test "$rc_split" -eq 1
+          test "$rc_drop" -eq 1
+          test "$rc_wrong" -eq 1
+          test "$rc_tpl" -eq 3
+
+          tool-image-order report --run build/reference --out build/reference_recomp
+          tool-image-order compare --base build/split --candidate build/reference --out build/compare.json
+          tool-image-order replay --run build/split --case-id str_k2_pure_b01_p10 --dry-run > /dev/null
+
+      - name: Verify HF export and local load_dataset round-trip
+        env:
+          HF_HUB_OFFLINE: "1"
+          HF_DATASETS_OFFLINE: "1"
+        run: |
+          tool-image-order export-hf --out build/hf_ci
+          python build/hf_ci/load_example.py build/hf_ci > /dev/null

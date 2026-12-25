@@ -1,0 +1,76 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "tool-image-order"
+version = "0.1.0"
+description = "Regression suite for multimodal parallel tool-call image ordering across chat templates, processors, and serving engines."
+readme = "README.md"
+license = { file = "LICENSE" }
+requires-python = ">=3.11"
+authors = [
+  { name = "Yuhang Zang" }
+]
+keywords = [
+  "multimodal",
+  "tool-calling",
+  "vllm",
+  "sglang",
+  "transformers",
+  "regression-testing",
+  "chat-template",
+]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Intended Audience :: Developers",
+  "Intended Audience :: Science/Research",
+  "License :: OSI Approved :: Apache Software License",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Topic :: Software Development :: Testing",
+]
+dependencies = [
+  "Pillow>=10.0.0",
+  "jsonschema>=4.20.0",
+]
+
+[project.optional-dependencies]
+test = [
+  "pytest>=8.0.0",
+]
+hf = [
+  "pyarrow>=15.0.0",
+  "datasets>=2.19.0",
+]
+templates = [
+  "jinja2>=3.1.0",
+]
+all = [
+  "pytest>=8.0.0",
+  "pyarrow>=15.0.0",
+  "datasets>=2.19.0",
+  "jinja2>=3.1.0",
+]
+
+[project.scripts]
+tool-image-order = "tool_image_order.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/yuhangzang/tool-image-order"
+Repository = "https://github.com/yuhangzang/tool-image-order"
+Issues = "https://github.com/yuhangzang/tool-image-order/issues"
+
+[tool.setuptools]
+package-dir = { "" = "src" }
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+tool_image_order = ["schemas/*.json"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"

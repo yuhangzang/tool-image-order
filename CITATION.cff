@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+title: "tool-image-order: Regression Suite for Out-of-Order Multimodal Parallel Tool Results"
+message: "If you use this benchmark or regression suite in your software or research, please cite it as below."
+type: software
+authors:
+  - family-names: "Zang"
+    given-names: "Yuhang"
+version: "0.1.0"
+date-released: "2026-12-25"
+license: Apache-2.0
+repository-code: "https://github.com/yuhangzang/tool-image-order"
+abstract: >-
+  A deterministic regression suite and synthetic dataset for verifying whether
+  chat templates, multimodal processors, and serving engines preserve the
+  binding between parallel tool calls and returned images when tool results
+  arrive out of order.

@@ -1,0 +1,37 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/yuhangzang/tool-image-order/schemas/trace.schema.json",
+  "title": "ToolImageOrderTrace",
+  "type": "object",
+  "additionalProperties": true,
+  "required": [
+    "case_id",
+    "adapter",
+    "evidence_level",
+    "observed_layer",
+    "rendered_text",
+    "placeholders",
+    "media_order",
+    "binding_signals",
+    "visible_fingerprint",
+    "first_divergence"
+  ],
+  "properties": {
+    "case_id": { "type": "string", "minLength": 1 },
+    "adapter": { "type": "string", "minLength": 1 },
+    "evidence_level": { "enum": ["complete", "processor", "template_only", "http_only", "simulated"] },
+    "observed_layer": { "type": "string", "minLength": 1 },
+    "rendered_text": { "type": ["string", "null"] },
+    "rendered_tokens": { "type": ["array", "null"], "items": { "type": "integer" } },
+    "placeholders": { "type": ["array", "null"], "items": { "type": "object" } },
+    "media_order": { "type": ["array", "null"], "items": { "type": "object" } },
+    "media_index_map": { "type": ["array", "null"], "items": { "type": "integer" } },
+    "binding_signals": { "type": "object" },
+    "messages_received_summary": { "type": "array", "items": { "type": "object" } },
+    "visible_fingerprint": { "type": ["string", "null"] },
+    "first_divergence": { "type": ["object", "null"] },
+    "unsupported_reason": { "type": ["string", "null"] },
+    "order_restricted_reason": { "type": ["string", "null"] },
+    "hidden_debug": { "type": "object" }
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "note": "Synthetic split-order counterexample illustrating a text-reordered, arrival-media pipeline failure.",
+  "evidence_level": "simulated",
+  "case_id": "str_k2_pure_b01_p10",
+  "mode": "pure",
+  "k": 2,
+  "b": [0, 1],
+  "p": [1, 0],
+  "v": [1, 0],
+  "expected_mapping_by_call": ["red", "blue"],
+  "observed_mapping_by_call": ["blue", "red"],
+  "first_divergence": {
+    "type": "mapping_mismatch",
+    "call_index": 0,
+    "call_id": "call_m4v9",
+    "filename": "item_m4.png",
+    "expected_color": "red",
+    "observed_color": "blue"
+  },
+  "replay_command": "tool-image-order check --adapter split-order --suite structural --out build/split && tool-image-order replay --run build/split --case-id str_k2_pure_b01_p10 --dry-run"
+}

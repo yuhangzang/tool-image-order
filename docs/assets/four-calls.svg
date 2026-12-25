@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 428" width="1080" height="428" role="img" aria-labelledby="title desc">
+<title id="title">What color is the image returned for item_m4.png?</title>
+<desc id="desc">Four read_image calls return in order 4, 2, 3, 1. The first file is red but the first image to arrive is yellow. Inkling-2-Mini answers yellow in arrival order and red after sorting by call ID.</desc>
+<rect width="1080" height="428" rx="20" fill="#f5f8fb"/>
+<g font-family="Arial, Helvetica, sans-serif">
+<text x="34" y="48" text-anchor="start" fill="#182c42" font-size="30" font-weight="700" >What color is the image returned for item_m4.png?</text>
+<text x="1046" y="45" text-anchor="end" fill="#536780" font-size="18" font-weight="500" >Inkling-2-Mini  /  vLLM 0.35.0</text>
+<path d="M499 151 C499 221 499 187 499 257" fill="none" stroke="#f5f8fb" stroke-width="13"/>
+<path d="M499 151 C499 221 499 187 499 257" fill="none" stroke="#2563eb" stroke-width="5"/>
+<path d="M713 151 C713 221 713 187 713 257" fill="none" stroke="#f5f8fb" stroke-width="13"/>
+<path d="M713 151 C713 221 713 187 713 257" fill="none" stroke="#16a34a" stroke-width="5"/>
+<path d="M927 151 C927 221 285 187 285 257" fill="none" stroke="#f5f8fb" stroke-width="13"/>
+<path d="M927 151 C927 221 285 187 285 257" fill="none" stroke="#eab308" stroke-width="5"/>
+<path d="M285 151 C285 221 927 187 927 257" fill="none" stroke="#f5f8fb" stroke-width="13"/>
+<path d="M285 151 C285 221 927 187 927 257" fill="none" stroke="#dc2626" stroke-width="5"/>
+<text x="34" y="115" text-anchor="start" fill="#182c42" font-size="24" font-weight="700" >Calls</text>
+<text x="34" y="140" text-anchor="start" fill="#536780" font-size="18" font-weight="400" >read_image</text>
+<text x="34" y="282" text-anchor="start" fill="#182c42" font-size="24" font-weight="700" >Returns</text>
+<text x="34" y="307" text-anchor="start" fill="#536780" font-size="18" font-weight="400" >in arrival order</text>
+<rect x="190" y="82" width="190" height="72" rx="11" fill="#ffffff" stroke="#182c42" stroke-width="2.5"/>
+<text x="285" y="112" text-anchor="middle" fill="#182c42" font-size="20" font-weight="700" >item_m4.png</text>
+<text x="285" y="138" text-anchor="middle" fill="#536780" font-size="16" font-weight="400" font-family="Courier New, monospace">call_m4v9</text>
+<rect x="190" y="254" width="190" height="65" rx="11" fill="#ffffff" stroke="#dce4ed" stroke-width="1.5"/>
+<rect x="204" y="266" width="41" height="41" rx="6" fill="#eab308" stroke="none" stroke-width="1.5"/>
+<text x="258" y="281" text-anchor="start" fill="#182c42" font-size="20" font-weight="700" >yellow</text>
+<text x="258" y="304" text-anchor="start" fill="#536780" font-size="16" font-weight="400" font-family="Courier New, monospace">call_f7n3</text>
+<rect x="404" y="82" width="190" height="72" rx="11" fill="#ffffff" stroke="#dce4ed" stroke-width="1.5"/>
+<text x="499" y="112" text-anchor="middle" fill="#182c42" font-size="20" font-weight="700" >item_b9.png</text>
+<text x="499" y="138" text-anchor="middle" fill="#536780" font-size="16" font-weight="400" font-family="Courier New, monospace">call_b9k2</text>
+<rect x="404" y="254" width="190" height="65" rx="11" fill="#ffffff" stroke="#dce4ed" stroke-width="1.5"/>
+<rect x="418" y="266" width="41" height="41" rx="6" fill="#2563eb" stroke="none" stroke-width="1.5"/>
+<text x="472" y="281" text-anchor="start" fill="#182c42" font-size="20" font-weight="700" >blue</text>
+<text x="472" y="304" text-anchor="start" fill="#536780" font-size="16" font-weight="400" font-family="Courier New, monospace">call_b9k2</text>
+<rect x="618" y="82" width="190" height="72" rx="11" fill="#ffffff" stroke="#dce4ed" stroke-width="1.5"/>
+<text x="713" y="112" text-anchor="middle" fill="#182c42" font-size="20" font-weight="700" >item_q2.png</text>
+<text x="713" y="138" text-anchor="middle" fill="#536780" font-size="16" font-weight="400" font-family="Courier New, monospace">call_q2x7</text>
+<rect x="618" y="254" width="190" height="65" rx="11" fill="#ffffff" stroke="#dce4ed" stroke-width="1.5"/>
+<rect x="632" y="266" width="41" height="41" rx="6" fill="#16a34a" stroke="none" stroke-width="1.5"/>
+<text x="686" y="281" text-anchor="start" fill="#182c42" font-size="20" font-weight="700" >green</text>
+<text x="686" y="304" text-anchor="start" fill="#536780" font-size="16" font-weight="400" font-family="Courier New, monospace">call_q2x7</text>
+<rect x="832" y="82" width="190" height="72" rx="11" fill="#ffffff" stroke="#dce4ed" stroke-width="1.5"/>
+<text x="927" y="112" text-anchor="middle" fill="#182c42" font-size="20" font-weight="700" >item_f7.png</text>
+<text x="927" y="138" text-anchor="middle" fill="#536780" font-size="16" font-weight="400" font-family="Courier New, monospace">call_f7n3</text>
+<rect x="832" y="254" width="190" height="65" rx="11" fill="#ffffff" stroke="#182c42" stroke-width="2.5"/>
+<rect x="846" y="266" width="41" height="41" rx="6" fill="#dc2626" stroke="none" stroke-width="1.5"/>
+<text x="900" y="281" text-anchor="start" fill="#182c42" font-size="20" font-weight="700" >red</text>
+<text x="900" y="304" text-anchor="start" fill="#536780" font-size="16" font-weight="400" font-family="Courier New, monospace">call_m4v9</text>
+<rect x="17" y="343" width="510" height="68" rx="11" fill="#fce9e7" stroke="none" stroke-width="1.5"/>
+<rect x="540" y="343" width="523" height="68" rx="11" fill="#daf3ed" stroke="none" stroke-width="1.5"/>
+<text x="37" y="385" text-anchor="start" fill="#a62d22" font-size="22" font-weight="600" >As received</text>
+<text x="447" y="385" text-anchor="end" fill="#a62d22" font-size="25" font-weight="700" >yellow</text>
+<path d="M474 369l16 16m0-16l-16 16" stroke="#a62d22" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="562" y="385" text-anchor="start" fill="#00634f" font-size="22" font-weight="600" >Restored call order</text>
+<text x="972" y="385" text-anchor="end" fill="#00634f" font-size="25" font-weight="700" >red</text>
+<path d="M995 377l8 8 16-18" stroke="#00634f" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+</g></svg>

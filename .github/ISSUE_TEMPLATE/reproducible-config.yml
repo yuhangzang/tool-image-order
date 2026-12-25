@@ -1,0 +1,57 @@
+name: Report a Reproducible Configuration or Fix
+description: Report a tested model/template/engine configuration or verify a fixed version.
+title: "[Config Report] <model> x <engine> <version>"
+labels: ["config-report"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Please report only synthetic `tool-image-order` runs.
+        **Do NOT paste private prompts, API keys, authorization headers, internal URLs, cluster names, or raw server logs.**
+
+  - type: input
+    id: model
+    attributes:
+      label: Model & Revision
+      placeholder: "e.g., org/model-name @ <git-revision>, quantization (BF16/FP8)"
+    validations:
+      required: true
+
+  - type: input
+    id: stack
+    attributes:
+      label: Serving Engine, Frontend, and Template Digest
+      placeholder: "e.g., vLLM v0.35.0, Rust frontend, chat_template sha256=..."
+    validations:
+      required: true
+
+  - type: dropdown
+    id: evidence_level
+    attributes:
+      label: Evidence Level
+      options:
+        - processor (local processor / renderer trace)
+        - http_only (full HTTP deployment probe)
+        - template_only (Jinja template inspection only)
+        - simulated (real template + simulated media order)
+    validations:
+      required: true
+
+  - type: textarea
+    id: command
+    attributes:
+      label: Exact Command & Suite Version
+      placeholder: |
+        tool-image-order --version
+        tool-image-order probe --base-url http://127.0.0.1:8000/v1 --model MODEL --suite smoke --out build/smoke
+    validations:
+      required: true
+
+  - type: textarea
+    id: summary
+    attributes:
+      label: Sanitized Summary & Minimal Counterexample (if any)
+      placeholder: |
+        Paste sanitized summary metrics (numerator/denominator by mode, k, stratum) and minimal failure case_id from report.md.
+    validations:
+      required: true
